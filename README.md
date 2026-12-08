@@ -14,48 +14,48 @@
 | Achmad Syarif Maulana |
 | Zahrah Amelia Putri Kuswara |
 
-Repositori ini memuat program simulasi untuk Proyek Akhir mata kuliah Optika Modern, Departemen Fisika FMIPA Universitas Padjadjaran, dengan topik **komunikasi serat optik multimode graded-index untuk mengirim perintah ke drone**.
+Repositori ini berisi perangkat lunak simulasi untuk Proyek Akhir mata kuliah Optika Modern, Departemen Fisika FMIPA Universitas Padjadjaran, dengan topik **komunikasi serat optik multimode *graded-index* untuk pengiriman perintah kendali ke *drone***.
 
 ## Demonstrasi Webots
 
 ![Demonstrasi tiga drone di Webots](docs/webots_demo.gif)
 
-Rekaman di atas diputar dua kali lebih cepat. Drone biru menerima perintah lewat laser 100 Mbit/s, drone merah lewat cahaya putih 100 Mbit/s, dan drone cokelat lewat cahaya putih 10 Mbit/s. Drone biru dan cokelat menjalankan urutan maju, kiri, mundur, kanan, maju, lalu tahan, sehingga jejaknya di lantai membentuk persegi 1,2 m. Drone merah tetap diam di tempat karena semua paketnya ditolak penerima.
+Rekaman demonstrasi di atas diputar dengan percepatan dua kali. *Drone* biru menerima perintah melalui sumber laser 100 Mbit/s, *drone* merah melalui cahaya putih 100 Mbit/s, dan *drone* cokelat melalui cahaya putih 10 Mbit/s. *Drone* biru dan *drone* cokelat mengeksekusi rangkaian perintah maju, kiri, mundur, kanan, maju, lalu tahan, sehingga lintasan proyeksinya pada lantai membentuk persegi berukuran 1,2 m. Sebaliknya, *drone* merah tetap bertahan di posisi semula karena seluruh paket perintahnya ditolak pada tahap pemeriksaan penerima.
 
 ![Tangkapan layar Webots di akhir demonstrasi](docs/webots_layar.png)
 
-Tangkapan layar ini diambil otomatis oleh controller pada detik ke-36,4. Label di bagian atas layar menampilkan daya terima, pelebaran RMS, jumlah bit salah, dan status paket terakhir untuk setiap drone, sedangkan baris bawah menampilkan panjang serat dan waktu simulasi.
+Tangkapan layar ini direkam secara otomatis oleh *controller* pada detik ke-36,4. Label pada bagian atas jendela menampilkan daya terima, pelebaran pulsa RMS, jumlah kesalahan bit, serta status paket terakhir bagi masing-masing *drone*, sedangkan baris bagian bawah menunjukkan panjang serat optik dan waktu simulasi.
 
 ![Kamera yang terpasang di setiap drone](docs/webots_kamera_drone.gif)
 
-Rekaman kamera yang terpasang di setiap drone, dari kiri ke kanan: drone laser 100 Mbit/s, drone cahaya putih 100 Mbit/s, dan drone cahaya putih 10 Mbit/s.
+Rekaman kamera yang terpasang pada masing-masing *drone*, secara berurutan dari kiri ke kanan: *drone* laser 100 Mbit/s, *drone* cahaya putih 100 Mbit/s, dan *drone* cahaya putih 10 Mbit/s.
 
 ## Simulasi Komunikasi Serat Optik dan Gerak Drone
 
-Program ini menyimulasikan ground station yang mengirim enam perintah gerak ke drone melalui serat optik multimode graded-index sepanjang 200 m. Kanal bekerja satu arah (simplex) sesuai skenario defensif, sehingga drone hanya menerima perintah dan tidak mengirim balik telemetri. Dua sumber cahaya dibandingkan pada laju 100 Mbit/s, yaitu laser dengan spektrum sempit di 550 nm dan cahaya putih dengan spektrum 400–700 nm. Daya yang sampai ke penerima untuk kedua sumber hampir sama, tetapi setiap panjang gelombang pada cahaya putih merambat dengan indeks grup yang berbeda, sehingga pulsanya melebar dan bit-bit yang berdekatan saling bertumpuk.
+Program ini menyimulasikan sebuah *ground station* yang mengirimkan enam perintah gerak menuju *drone* melalui kanal serat optik multimode *graded-index* sepanjang 200 m. Kanal komunikasi dirancang bekerja satu arah (*simplex*) sesuai skenario defensif, sehingga *drone* hanya menerima instruksi gerak tanpa mengirimkan balik data telemetri. Dua jenis sumber cahaya dibandingkan pada laju transmisi 100 Mbit/s, yaitu laser berspektrum sempit dengan pusat panjang gelombang 550 nm dan cahaya putih berspektrum lebar pada rentang 400–700 nm. Meskipun daya optik yang tiba pada penerima untuk kedua sumber hampir setara, setiap komponen panjang gelombang pada cahaya putih merambat dengan indeks bias grup yang berbeda-beda, sehingga pulsa optik mengalami pelebaran dan bit-bit yang berdekatan saling bertumpuk.
 
-Bit yang terbaca di penerima lalu diperiksa per paket menggunakan CRC-8. Paket yang lolos dikirim ke Webots untuk menggeser target posisi drone, sedangkan paket yang rusak ditolak dan drone tetap menahan posisinya. Dengan begitu, hasil perhitungan optik bisa dilihat langsung sebagai gerak tiga drone, yaitu drone laser, drone cahaya putih 100 Mbit/s, dan drone cahaya putih 10 Mbit/s.
+Rangkaian bit yang terbaca pada sisi penerima kemudian diverifikasi per paket menggunakan pemeriksaan CRC-8. Paket yang dinyatakan valid diteruskan ke Webots untuk memperbarui target posisi *drone*, sedangkan paket yang mengalami kerusakan ditolak sehingga *drone* tetap mempertahankan posisinya. Melalui alur tersebut, dampak fisis dari perhitungan kanal optik dapat diamati secara langsung pada perbedaan gerak ketiga *drone*, yaitu *drone* laser, *drone* cahaya putih 100 Mbit/s, dan *drone* cahaya putih 10 Mbit/s.
 
 ## Isi perhitungan
 
 | Perhitungan | Keterangan |
 | :--- | :--- |
-| Indeks bias silika | persamaan Sellmeier tiga suku beserta indeks grup $n_g = n_1 - \lambda\,dn_1/d\lambda$ |
-| Kopling sumber ke serat | apertur numerik, sudut penerimaan, dan efisiensi kopling terhadap sudut masuk cahaya |
-| Lintasan sinar | persamaan sinar meridional pada profil indeks parabola untuk 32 sinar |
-| Respons impuls kanal | waktu tiba tiap sinar dan tiap panjang gelombang (256 titik spektrum) yang disusun menjadi FIR |
-| Pengiriman frame | 256 bit NRZ-OOK, konvolusi dengan respons kanal, anggaran daya, dan pembacaan bit di tengah slot |
-| Protokol perintah | paket 24 bit berisi nomor urut, kode perintah, dan CRC-8 |
-| Matriks pengujian | 10.1 laser dan cahaya putih; 10.2 panjang serat 50 m, 200 m, dan 1 km; 10.3 variasi daya TX, atenuasi, laju bit, panjang gelombang, dan sudut masuk |
-| Grafik pengujian | pengaruh panjang serat terhadap daya RX, waktu rambat, dan pelebaran pulsa, serta pengaruh atenuasi terhadap daya RX |
-| Pembanding profil | pelebaran modal step-index dan graded-index pada cahaya monokromatik 550 nm |
-| Demonstrasi Webots | tiga drone quadrotor 1 kg yang bergerak berdasarkan paket yang lolos pemeriksaan |
+| Indeks bias silika | persamaan Sellmeier tiga suku beserta penurunan indeks grup $`n_g = n_1 - \lambda\,dn_1/d\lambda`$ |
+| Kopling sumber ke serat | perhitungan apertur numerik, sudut penerimaan, dan efisiensi kopling terhadap sudut masuk berkas |
+| Lintasan sinar | integrasi persamaan sinar meridional pada profil indeks parabola untuk 32 sinar |
+| Respons impuls kanal | distribusi waktu tiba tiap sinar dan tiap panjang gelombang (256 titik spektrum) yang disusun sebagai filter FIR |
+| Pengiriman frame | transmisi 256 bit NRZ-OOK, konvolusi dengan respons impuls kanal, anggaran daya optik, dan pencuplikan bit di tengah slot |
+| Protokol perintah | penyusunan paket 24 bit yang memuat nomor urut, kode perintah, dan CRC-8 |
+| Matriks pengujian | 10.1 perbandingan laser dan cahaya putih; 10.2 variasi panjang serat 50 m, 200 m, dan 1 km; 10.3 variasi daya TX, atenuasi, laju bit, panjang gelombang, dan sudut masuk |
+| Grafik pengujian | pemetaan pengaruh panjang serat terhadap daya RX, waktu rambat, dan pelebaran pulsa, serta pengaruh atenuasi terhadap daya RX |
+| Pembanding profil | perbandingan pelebaran modal serat *step-index* dan *graded-index* pada cahaya monokromatik 550 nm |
+| Demonstrasi Webots | simulasi dinamika tiga *drone* quadrotor bermassa 1 kg yang bergerak mengikuti paket yang lolos verifikasi |
 
 ## Diagram alir program
 
 ![Diagram alir program](docs/flowchart_program.png)
 
-Diagram alir di atas digambar dengan simbol ISO 5807 dan dibagi menjadi dua kolom. Kolom A adalah simulasi kanal optik di Python, mulai dari memasukkan parameter serat, mengulang perhitungan untuk tiga kasus (laser 100 Mbit/s, cahaya putih 100 Mbit/s, dan cahaya putih 10 Mbit/s), sampai menyimpan `misi_webots.json`. Kolom B adalah kendali drone di Webots yang membaca berkas tersebut, lalu pada setiap langkah 8 ms membaca sensor, memeriksa paket yang sudah waktunya dieksekusi, dan menghitung kecepatan keempat motor sampai simulasi mencapai detik ke-36. Kedua kolom dihubungkan oleh konektor A, sehingga keluaran dari Python menjadi masukan bagi Webots.
+Diagram alir di atas disusun menggunakan notasi standar ISO 5807 dan dibagi ke dalam dua kolom kerja. Kolom A menggambarkan tahapan simulasi kanal optik pada Python, dimulai dari pemasukan parameter serat optik, pengulangan perhitungan untuk tiga skenario uji (laser 100 Mbit/s, cahaya putih 100 Mbit/s, dan cahaya putih 10 Mbit/s), hingga penyimpanan hasil ke berkas `misi_webots.json`. Kolom B menggambarkan sistem kendali *drone* pada Webots yang membaca berkas tersebut, lalu pada setiap selang waktu 8 ms membaca keluaran sensor, memeriksa paket yang telah mencapai jadwal eksekusinya, dan menghitung kecepatan sudut keempat motor hingga simulasi mencapai detik ke-36. Kedua kolom dihubungkan melalui konektor A, sehingga keluaran perhitungan dari Python langsung berperan sebagai masukan kendali bagi Webots.
 
 ## Struktur proyek
 
@@ -112,182 +112,231 @@ Final_Kelompok_3/
         └── *_selesai.json          # jumlah paket diterima serta posisi dan target akhir
 ```
 
-Alur ketergantungan antarmodul berjalan berurutan: `protokol` → `kanal_optik` → `hasil_simulasi` dan `visualisasi` → `main.py`. Controller Webots hanya mengimpor `protokol`, sehingga pemeriksaan CRC di Webots memakai fungsi yang sama dengan penerima di Python. Folder `hasil` menyimpan data CSV, JSON, dan grafik PNG dari perhitungan serta demonstrasi Webots, sehingga notebook, `tests/uji_proyek.py`, dan dunia Webots bisa langsung dipakai setelah repositori diunduh tanpa perlu menghitung ulang. Isinya akan ditimpa dengan hasil baru setiap kali `main.py` atau Webots dijalankan. Program juga membuat berkas Excel `Hasil_Kelompok_3.xlsx`, salinan PDF setiap grafik, dan tangkapan layar Webots berukuran penuh di folder yang sama, tetapi ketiganya diabaikan oleh `.gitignore`. Tangkapan layar yang tampil di README adalah versi terkompresi di folder `docs`.
+Ketergantungan antarmodul tersusun secara berurutan: `protokol` → `kanal_optik` → `hasil_simulasi` dan `visualisasi` → `main.py`. *Controller* Webots hanya mengimpor modul `protokol`, sehingga proses verifikasi CRC pada Webots memanfaatkan fungsi yang identik dengan penerima di Python. Direktori `hasil` turut menyimpan data CSV, JSON, dan grafik PNG dari perhitungan optik maupun demonstrasi Webots, sehingga *notebook*, `tests/uji_proyek.py`, serta berkas dunia Webots dapat langsung dijalankan setelah repositori diunduh tanpa memerlukan penghitungan ulang terlebih dahulu. Seluruh berkas keluaran di dalam direktori tersebut akan diperbarui secara otomatis setiap kali `main.py` atau simulasi Webots dijalankan kembali. Selain itu, program menghasilkan berkas Excel `Hasil_Kelompok_3.xlsx`, salinan PDF untuk setiap grafik, serta tangkapan layar Webots beresolusi penuh pada direktori yang sama, namun ketiganya dikecualikan dari repositori melalui `.gitignore`. Gambar tangkapan layar yang ditampilkan pada dokumen README ini merupakan versi terkompresi yang disimpan di direktori `docs`.
 
 ## Kebutuhan sistem
 
-- Python 3.12 (program diuji menggunakan Python 3.12.5)
-- NumPy 2.4.6, SciPy 1.17.1, pandas 3.0.3, Matplotlib 3.10.9, dan openpyxl 3.1.5, mengikuti daftar di `requirements.txt`
-- Jupyter dengan ipykernel, hanya untuk membuka notebook
-- Webots R2025a untuk demonstrasi drone
-- Tidak membutuhkan GPU
+- Python 3.12 (program telah diuji menggunakan Python 3.12.5)
+- NumPy 2.4.6, SciPy 1.17.1, pandas 3.0.3, Matplotlib 3.10.9, dan openpyxl 3.1.5, sesuai rincian pada `requirements.txt`
+- Jupyter beserta `ipykernel`, hanya diperlukan apabila hendak membuka *notebook*
+- Webots R2025a untuk menjalankan simulasi demonstrasi *drone*
+- Tidak memerlukan GPU
 
-Pasang dependensi dengan perintah berikut:
+Pemasangan dependensi dilakukan melalui perintah berikut:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-`main.py` mencari Webots dari variabel lingkungan `WEBOTS_HOME`, folder `C:\Program Files\Webots`, lalu daftar aplikasi terpasang di registry Windows. Jika Webots dipasang di lokasi lain dan belum ditemukan, isi `WEBOTS_HOME` dengan folder instalasinya.
+`main.py` menelusuri lokasi instalasi Webots secara berurutan melalui variabel lingkungan `WEBOTS_HOME`, direktori `C:\Program Files\Webots`, lalu daftar aplikasi terpasang pada *registry* Windows. Apabila Webots terpasang pada direktori lain dan belum terdeteksi, variabel `WEBOTS_HOME` perlu diarahkan ke direktori instalasi tersebut.
 
 ## Cara menjalankan
 
-Jalankan perintah berikut dari folder utama repositori:
+Jalankan perintah berikut dari direktori utama repositori:
 
 ```bash
 python main.py --hitung
 python main.py --webots
 ```
 
-Perintah pertama menghitung semua matriks pengujian dan grafik, lalu menyimpannya ke folder `hasil`. Perintah kedua membuka dunia Webots secara realtime, dan jika `hasil/misi_webots.json` belum ada, `main.py` akan menjalankan perhitungan terlebih dahulu. Simulasi berhenti sendiri (pause) setelah demonstrasi selesai pada detik ke-36, lalu tombol Reset Simulation dapat dipakai untuk mengulangnya. Di Windows, kedua perintah ini juga bisa dijalankan dengan mengklik dua kali `Hitung_Ulang.bat` atau `Jalankan_Webots.bat`.
+Perintah pertama mengeksekusi seluruh matriks pengujian beserta pembuatan grafik, lalu menyimpan seluruh keluarannya ke direktori `hasil`. Perintah kedua membuka dunia Webots dalam mode *realtime*; apabila `hasil/misi_webots.json` belum tersedia, `main.py` akan menjalankan tahap perhitungan secara otomatis terlebih dahulu. Simulasi akan terjeda (*pause*) secara otomatis setelah demonstrasi tuntas pada detik ke-36, lalu tombol *Reset Simulation* dapat digunakan untuk mengulanginya dari awal. Pada sistem operasi Windows, kedua perintah tersebut juga dapat dieksekusi dengan mengeklik ganda berkas `Hitung_Ulang.bat` atau `Jalankan_Webots.bat`.
 
-Untuk lebih detailnya, urutan kerja program dapat disimak pada tahapan berikut, yang juga digambarkan pada diagram alir di atas:
+Untuk melihat alur prosesnya secara lebih terperinci, urutan kerja program berjalan melalui tahapan berikut yang bersesuaian dengan diagram alir di atas:
 
-1. `protokol.py` menyusun frame 256 bit yang terdiri dari preambule 40 bit, enam paket perintah 24 bit (Maju, Kiri, Mundur, Kanan, Maju, Tahan), dan 72 bit acak dengan seed 3 sebagai pengisi.
-2. `kanal_optik.py` membagi spektrum sumber menjadi 256 panjang gelombang, lalu menghitung efisiensi kopling setiap panjang gelombang berdasarkan sudut masuk cahaya.
-3. Persamaan sinar diintegrasikan untuk 32 sinar dengan amplitudo berbeda, sehingga diperoleh waktu tiba setiap pasangan sinar dan panjang gelombang. Waktu tiba tersebut lalu disusun menjadi respons impuls FIR beserta gain kanal.
-4. Frame dikonvolusikan dengan respons impuls, lalu daya terima dibandingkan dengan sensitivitas detektor. Setelah itu, sinyal dibaca di tengah setiap slot bit dan dibandingkan dengan ambang setengah daya bit 1.
-5. Bit terima dipotong per paket, lalu setiap paket diperiksa CRC-8 dan nomor urutnya. Paket hanya dianggap diterima jika link tersambung, CRC cocok, kode perintahnya dikenal, dan nomor urutnya sesuai.
-6. `hasil_simulasi.py` menjalankan semua matriks pengujian dan menyimpan tabel CSV, `Hasil_Kelompok_3.xlsx`, serta `misi_webots.json`, sedangkan `visualisasi.py` menyimpan grafik ke `hasil/grafik`.
-7. Di Webots, `drone_optik.py` membaca `misi_webots.json` dan memeriksa ulang satu paket setiap 4 detik mulai detik ke-6. Paket yang lolos menggeser target drone sejauh 1,2 m, sedangkan paket yang ditolak membuat drone menahan posisinya. Posisi dan sikap drone juga dicatat setiap 0,1 detik ke `hasil/webots`.
+1. `protokol.py` menyusun *frame* sepanjang 256 bit yang terdiri atas preambule 40 bit, enam paket perintah masing-masing 24 bit (Maju, Kiri, Mundur, Kanan, Maju, Tahan), serta 72 bit acak dengan *seed* 3 sebagai pengisi.
+2. `kanal_optik.py` mendiskretkan spektrum sumber cahaya menjadi 256 titik panjang gelombang, lalu menghitung efisiensi kopling untuk setiap panjang gelombang berdasarkan sudut masuk berkas cahaya.
+3. Persamaan lintasan sinar diintegrasikan untuk 32 sinar dengan amplitudo berbeda sehingga diperoleh waktu tiba untuk setiap pasangan sinar dan panjang gelombang. Distribusi waktu tiba tersebut kemudian disusun menjadi respons impuls FIR beserta penguatan (*gain*) kanal.
+4. Sinyal *frame* dikonvolusikan dengan respons impuls kanal, lalu daya optik terima dibandingkan terhadap ambang sensitivitas detektor. Setelah tahap tersebut, sinyal dicuplik tepat di tengah setiap slot bit dan dibandingkan dengan ambang keputusan setengah daya bit 1.
+5. Rangkaian bit terima dipisahkan kembali per paket, lalu masing-masing paket diperiksa kesesuaian CRC-8 dan nomor urutnya. Sebuah paket hanya dinyatakan diterima apabila tautan (*link*) tersambung, CRC cocok, kode perintah dikenali, dan nomor urutnya sesuai.
+6. `hasil_simulasi.py` menjalankan seluruh matriks pengujian dan menyimpan tabel CSV, berkas `Hasil_Kelompok_3.xlsx`, serta `misi_webots.json`, sedangkan `visualisasi.py` menyimpan seluruh grafik keluaran ke direktori `hasil/grafik`.
+7. Di dalam lingkungan Webots, `drone_optik.py` membaca `misi_webots.json` dan memverifikasi ulang satu paket setiap interval 4 detik terhitung mulai detik ke-6. Paket yang lolos pemeriksaan menggeser target posisi *drone* sejauh 1,2 m, sedangkan paket yang ditolak menyebabkan *drone* tetap mempertahankan posisinya. Data posisi dan sikap *drone* juga direkam setiap 0,1 detik ke dalam direktori `hasil/webots`.
 
-Pemeriksaan ulang dapat dijalankan dengan perintah berikut:
+Verifikasi ulang keseluruhan sistem dapat dijalankan melalui perintah berikut:
 
 ```bash
 python main.py --uji-webots
 python tests/uji_proyek.py
 ```
 
-`--uji-webots` menjalankan Webots dalam mode cepat dengan jendela diperkecil, lalu menutup Webots sendiri setelah demonstrasi selesai dan menimpa log di `hasil/webots`. Log tersebut dibaca oleh `tests/uji_proyek.py` dan oleh sel grafik gerak drone pada notebook. Karena log hasil demonstrasi sudah ikut tersimpan di repositori, kedua bagian itu tetap bisa dijalankan tanpa membuka Webots terlebih dahulu. Notebook perlu dibuka dari folder utama repositori karena sel inisiasinya memakai folder kerja untuk menemukan `src` dan `hasil`.
+Opsi `--uji-webots` menjalankan Webots dalam mode cepat dengan jendela diperkecil, lalu menutup aplikasi secara otomatis setelah demonstrasi selesai dan memperbarui berkas log pada `hasil/webots`. Log tersebut dibaca oleh `tests/uji_proyek.py` serta oleh sel grafik gerak *drone* di dalam *notebook*. Karena berkas log hasil demonstrasi telah disertakan di dalam repositori, kedua pengujian tersebut tetap dapat dijalankan tanpa harus membuka Webots terlebih dahulu. *Notebook* perlu dibuka dari direktori utama repositori karena sel inisiasinya menggunakan direktori kerja aktif untuk mengakses `src` dan `hasil`.
 
-Dunia `webots/worlds/komunikasi_drone.wbt` juga bisa dibuka langsung dari Webots tanpa `main.py`. Controller akan membaca `hasil/misi_webots.json` dari folder utama repositori dan menjalankan perintah `python` yang ada di PATH sesuai `runtime.ini`.
+Berkas dunia `webots/worlds/komunikasi_drone.wbt` juga dapat dibuka secara langsung melalui Webots tanpa perantaraan `main.py`. *Controller* akan membaca `hasil/misi_webots.json` dari direktori utama repositori dan memanggil perintah `python` yang terdaftar pada `PATH` sesuai konfigurasi `runtime.ini`.
 
 ## Teori singkat
 
-Semua persamaan di bagian ini mengikuti kode pada `src/kanal_optik.py`, `src/protokol.py`, dan `webots/controllers/drone_optik/drone_optik.py`. Parameter acuannya adalah panjang serat $L = 200$ m, jari-jari inti $a = 25$ µm, beda indeks relatif $\Delta = 0{,}01$, daya kirim $P_{TX} = 0$ dBm, atenuasi $\alpha = 3$ dB/km, rugi tetap 1 dB, sensitivitas detektor −20 dBm, sudut masuk 2°, dan efisiensi kopling maksimum 0,8.
+Seluruh persamaan matematis pada bagian ini merujuk langsung pada implementasi kode dalam `src/kanal_optik.py`, `src/protokol.py`, dan `webots/controllers/drone_optik/drone_optik.py`. Parameter acuan yang digunakan meliputi panjang serat $L = 200$ m, jari-jari inti $a = 25$ µm, beda indeks bias relatif $\Delta = 0{,}01$, daya kirim $P_{TX} = 0$ dBm, koefisien atenuasi $\alpha = 3$ dB/km, rugi tetap 1 dB, sensitivitas detektor −20 dBm, sudut masuk berkas 2°, serta efisiensi kopling maksimum 0,8.
 
 ### 1. Indeks bias silika dan profil graded-index (`kanal_optik.py`)
 
-Indeks bias inti dihitung dari persamaan Sellmeier silika lebur dengan $\lambda$ dalam µm:
+Indeks bias inti serat dihitung berdasarkan persamaan Sellmeier untuk silika lebur (*fused silica*) dengan panjang gelombang $\lambda$ dalam satuan µm:
 
-$$n_1^2(\lambda) = 1 + \sum_{i=1}^{3} \frac{B_i\,\lambda^2}{\lambda^2 - \lambda_i^2}$$
+```math
+n_1^2(\lambda) = 1 + \sum_{i=1}^{3} \frac{B_i\,\lambda^2}{\lambda^2 - \lambda_i^2}
+```
 
-dengan $B_i = (0{,}6961663;\ 0{,}4079426;\ 0{,}8974794)$ dan $\lambda_i = (0{,}0684043;\ 0{,}1162414;\ 9{,}896161)$ µm. Pulsa merambat dengan kecepatan grup, sehingga waktu tempuh dihitung memakai indeks grup:
+dengan koefisien $`B_i = (0{,}6961663;\ 0{,}4079426;\ 0{,}8974794)`$ dan $`\lambda_i = (0{,}0684043;\ 0{,}1162414;\ 9{,}896161)`$ µm. Karena selubung pulsa optik merambat pada kecepatan grup, waktu tempuh dihitung menggunakan indeks bias grup:
 
-$$n_g(\lambda) = n_1 - \lambda\frac{dn_1}{d\lambda}$$
+```math
+n_g(\lambda) = n_1 - \lambda\frac{dn_1}{d\lambda}
+```
 
-Turunan $dn_1/d\lambda$ dihitung secara analitik dari persamaan Sellmeier. Indeks bias di dalam inti berubah secara parabola terhadap jari-jari:
+Turunan $dn_1/d\lambda$ dievaluasi secara analitik langsung dari persamaan Sellmeier. Distribusi indeks bias di dalam inti serat berubah secara parabolik terhadap jari-jari $r$:
 
-$$n^2(r) = n_1^2\left[1 - 2\Delta\left(\frac{r}{a}\right)^2\right], \qquad r \le a$$
+```math
+n^2(r) = n_1^2\left[1 - 2\Delta\left(\frac{r}{a}\right)^2\right], \qquad r \le a
+```
 
-sehingga indeks selubung $n_2 = n_1\sqrt{1-2\Delta}$ dan apertur numerik $NA = n_1\sqrt{2\Delta}$.
+sehingga diperoleh indeks bias selubung $n_2 = n_1\sqrt{1-2\Delta}$ dan apertur numerik $NA = n_1\sqrt{2\Delta}$.
 
 ### 2. Kopling cahaya ke serat (`kanal_optik.py`)
 
-Sudut penerimaan serat adalah $\theta_a = \arcsin(NA)$. Cahaya yang masuk dengan sudut $\theta$ terkopel dengan efisiensi
+Sudut penerimaan serat dinyatakan oleh $\theta_a = \arcsin(NA)$. Berkas cahaya yang memasuki ujung serat pada sudut $\theta$ terkopel dengan efisiensi:
 
-$$\eta(\lambda) = \begin{cases} \eta_{\mathrm{maks}}\exp\left[-2\left(\dfrac{\theta}{\theta_a}\right)^2\right], & \theta < \theta_a \\ 0, & \theta \ge \theta_a \end{cases}$$
+```math
+\eta(\lambda) = \begin{cases}
+\eta_{\mathrm{maks}}\exp\!\left[-2\left(\dfrac{\theta}{\theta_a}\right)^2\right], & \theta < \theta_a \\
+0, & \theta \ge \theta_a
+\end{cases}
+```
 
-Pada sudut masuk 15°, nilai $\theta$ sudah melewati $\theta_a$ (sekitar 12°), sehingga tidak ada cahaya yang terkopel dan link langsung terputus.
+Pada sudut masuk 15°, nilai $\theta$ telah melampaui $\theta_a$ (sekitar 12°), sehingga tidak ada daya cahaya yang berhasil terkopel ke dalam inti serat dan tautan langsung terputus.
 
 ### 3. Persamaan sinar dan waktu tiba (`kanal_optik.py`)
 
-Sinar meridional ditelusuri dengan variabel tak berdimensi $\rho = r/a$ dan $s = z/a$. Dari persamaan sinar $\frac{d}{d\ell}\left(n\frac{d\mathbf{r}}{d\ell}\right) = \nabla n$, lintasan pada profil parabola memenuhi
+Lintasan sinar meridional ditelusuri menggunakan variabel tak berdimensi $\rho = r/a$ dan $s = z/a$. Dari persamaan eikonal sinar $`\frac{d}{d\ell}\left(n\frac{d\mathbf{r}}{d\ell}\right) = \nabla n`$, trayektori pada profil indeks parabola memenuhi persamaan diferensial berikut:
 
-$$\frac{d^2\rho}{ds^2} = -\frac{2\Delta\,\rho\,(1+\rho'^2)}{1-2\Delta\rho^2}$$
+```math
+\frac{d^2\rho}{ds^2} = -\frac{2\Delta\,\rho\,(1+\rho'^2)}{1-2\Delta\rho^2}
+```
 
-Waktu tempuh dihitung bersamaan melalui panjang lintasan optik ternormalisasi $\tau$:
+Waktu tempuh rambat dihitung secara bersamaan melalui panjang lintasan optik ternormalisasi $\tau$:
 
-$$\frac{d\tau}{ds} = \sqrt{1-2\Delta\rho^2}\,\sqrt{1+\rho'^2}, \qquad t = \frac{a\,n_g(\lambda)}{c}\,\tau\!\left(\frac{L}{a}\right)$$
+```math
+\frac{d\tau}{ds} = \sqrt{1-2\Delta\rho^2}\,\sqrt{1+\rho'^2}, \qquad t = \frac{a\,n_g(\lambda)}{c}\,\tau\!\left(\frac{L}{a}\right)
+```
 
-Setiap sinar dimulai dari sumbu serat, $\rho(0) = 0$, dengan kemiringan awal
+Setiap sinar dimulai tepat dari sumbu serat, $\rho(0) = 0$, dengan kemiringan awal:
 
-$$\rho'(0) = \sqrt{\frac{2\Delta u_k^2}{1-2\Delta u_k^2}}, \qquad u_k^2 = \frac{k-\tfrac{1}{2}}{N}, \quad k = 1, \dots, N$$
+```math
+\rho'(0) = \sqrt{\frac{2\Delta u_k^2}{1-2\Delta u_k^2}}, \qquad u_k^2 = \frac{k-\tfrac{1}{2}}{N}, \quad k = 1, \dots, N
+```
 
-dengan $u_k$ adalah jari-jari titik balik sinar ke-$k$ dan $N = 32$. Integrasi dihentikan saat sinar kembali ke sumbu, sehingga diperoleh panjang dan waktu setengah siklus. Karena lintasannya berulang secara periodik, waktu sepanjang $L$ dihitung dari jumlah setengah siklus penuh ditambah sisa lintasan yang dibaca dari dense output. Untuk pembanding step-index, waktu tiba sinar dihitung langsung dari
+dengan $u_k$ menyatakan jari-jari titik balik sinar indeks $k$ dan jumlah sinar $N = 32$. Integrasi numerik dihentikan ketika sinar kembali memotong sumbu serat, sehingga diperoleh panjang serta waktu tempuh untuk satu setengah siklus. Karena lintasan sinar berulang secara periodik di sepanjang inti, total waktu tempuh sepanjang $L$ dihitung dari kelipatan setengah siklus penuh ditambah sisa lintasannya yang dievaluasi melalui *dense output*. Sebagai pembanding untuk serat *step-index*, waktu tiba sinar dihitung secara langsung melalui hubungan:
 
-$$t = \frac{L\,n_g}{c\sqrt{1-2\Delta u_k^2}}$$
+```math
+t = \frac{L\,n_g}{c\sqrt{1-2\Delta u_k^2}}
+```
 
 ### 4. Respons impuls dan pembacaan bit (`kanal_optik.py`)
 
-Spektrum laser berbentuk Gaussian dengan pusat 550 nm dan $\sigma = 1$ nm (diambil sampai ±5σ), sedangkan spektrum cahaya putih rata pada 400–700 nm. Keduanya dibagi menjadi 256 titik dengan bobot daya $p_j$. Setiap pasangan panjang gelombang $j$ dan sinar $k$ lalu mendapat bobot
+Spektrum sumber laser dimodelkan mengikuti distribusi Gaussian berpusat pada 550 nm dengan lebar spektral $\sigma = 1$ nm (dicuplik hingga $\pm 5\sigma$), sedangkan spektrum cahaya putih dimodelkan merata pada rentang 400–700 nm. Kedua spektrum didiskretkan menjadi 256 titik dengan bobot daya $p_j$. Setiap pasangan panjang gelombang $j$ dan sinar $k$ selanjutnya memperoleh bobot kontribusi:
 
-$$w_{jk} = \frac{p_j\,\eta_j}{N \sum_j p_j\,\eta_j}$$
+```math
+w_{jk} = \frac{p_j\,\eta_j}{N \sum_j p_j\,\eta_j}
+```
 
-Gain kanal, waktu tiba rata-rata, dan pelebaran RMS dihitung sebagai
+Penguatan kanal (*gain*), waktu tiba rata-rata, dan pelebaran pulsa RMS dirumuskan sebagai:
 
-$$G = \left(\sum_j p_j\,\eta_j\right) 10^{-(L_{\mathrm{tetap}} + \alpha L)/10}, \qquad \bar{t} = \sum_{j,k} w_{jk}\,t_{jk}, \qquad \sigma_t = \sqrt{\sum_{j,k} w_{jk}\,(t_{jk}-\bar{t})^2}$$
+```math
+\begin{aligned}
+G &= \left(\sum_j p_j\,\eta_j\right) 10^{-(L_{\mathrm{tetap}} + \alpha L)/10}, \\
+\bar{t} &= \sum_{j,k} w_{jk}\,t_{jk}, \qquad \sigma_t = \sqrt{\sum_{j,k} w_{jk}\,(t_{jk}-\bar{t})^2}
+\end{aligned}
+```
 
-Respons impuls disusun pada langkah $\Delta t = T_b/128$. Waktu tiba $t_{jk}$ yang jatuh di antara sampel $m$ dan $m+1$ dibagi secara linear ke kedua sampel tersebut dengan fraksi $f$:
+Respons impuls diskret disusun pada selang pencuplikan $\Delta t = T_b/128$. Waktu tiba $t_{jk}$ yang jatuh di antara indeks sampel $m$ dan $m+1$ didistribusikan secara linear ke kedua sampel tersebut dengan fraksi pembobot $f$:
 
-$$h[m] \leftarrow h[m] + G\,w_{jk}(1-f), \qquad h[m+1] \leftarrow h[m+1] + G\,w_{jk}\,f$$
+```math
+h[m] \leftarrow h[m] + G\,w_{jk}(1-f), \qquad h[m+1] \leftarrow h[m+1] + G\,w_{jk}\,f
+```
 
-sehingga jumlah seluruh $h$ tetap sama dengan $G$. Sinyal kirim NRZ-OOK $x[n] = P_{TX}\,b_{\lfloor n/128 \rfloor}$ kemudian dikonvolusikan dengan respons impuls:
+sehingga jumlah seluruh komponen $h$ tetap konservatif dan bernilai sama dengan $G$. Sinyal kirim NRZ-OOK $`x[n] = P_{TX}\,b_{\lfloor n/128 \rfloor}`$ kemudian dikonvolusikan dengan respons impuls kanal:
 
-$$y[n] = \sum_m x[n-m]\,h[m]$$
+```math
+y[n] = \sum_m x[n-m]\,h[m]
+```
 
-Daya terima dan syarat link tersambung adalah
+Daya optik terima beserta syarat keterhubungan tautan dinyatakan oleh:
 
-$$P_{RX} = P_{TX} + 10\log_{10} G \quad (\mathrm{dBm}), \qquad P_{RX} \ge -20\ \mathrm{dBm}$$
+```math
+P_{RX} = P_{TX} + 10\log_{10} G \quad (\mathrm{dBm}), \qquad P_{RX} \ge -20\ \mathrm{dBm}
+```
 
-Penerima membaca $y$ di tengah setiap slot bit, lalu memutuskan nilai bit dengan ambang setengah daya bit 1:
+Penerima mencuplik sinyal keluaran $y$ tepat pada titik tengah setiap slot bit, lalu menetapkan keputusan logika bit menggunakan ambang setengah daya bit 1:
 
-$$t_i = \bar{t} + \left(i + \tfrac{1}{2}\right)T_b, \qquad \hat{b}_i = \begin{cases} 1, & y(t_i) \ge \tfrac{1}{2}P_{TX}\,G \\ 0, & \text{lainnya} \end{cases}$$
+```math
+t_i = \bar{t} + \left(i + \tfrac{1}{2}\right)T_b, \qquad
+\hat{b}_i = \begin{cases}
+1, & y(t_i) \ge \tfrac{1}{2}P_{TX}\,G \\
+0, & \text{lainnya}
+\end{cases}
+```
 
-Pada 100 Mbit/s, satu slot bit $T_b$ hanya 10 ns. Jika $\sigma_t$ sudah mendekati orde $T_b$, energi pulsa bit 1 tumpah ke slot sebelahnya sehingga nilai sampel bisa berada di sisi ambang yang salah.
+Pada laju 100 Mbit/s, lebar satu slot bit $T_b$ hanya sebesar 10 ns. Apabila nilai $\sigma_t$ telah mendekati orde $T_b$, energi pulsa dari bit 1 akan meluber ke slot bit yang berdekatan sehingga hasil pencuplikan dapat jatuh pada sisi ambang yang keliru.
 
 ### 5. Paket perintah dan CRC-8 (`protokol.py`)
 
-Setiap paket berisi tiga byte, yaitu nomor urut, kode perintah, dan CRC-8 dari dua byte pertama.
+Setiap paket perintah terdiri atas tiga byte yang berturut-turut memuat nomor urut, kode perintah, dan nilai CRC-8 yang dihitung dari dua byte pertama.
 
 | Bit | 1–8 | 9–16 | 17–24 |
 | :--- | :---: | :---: | :---: |
 | Isi | nomor urut | kode perintah | CRC-8 |
 
-CRC-8 memakai polinomial $x^8 + x^2 + x + 1$ (0x07) dengan nilai awal 0. Kode perintahnya adalah 0 Tahan, 1 Maju, 2 Kiri, 3 Mundur, dan 4 Kanan. Paket dianggap diterima jika keempat syarat berikut terpenuhi:
+Perhitungan CRC-8 menggunakan polinomial pembangkit $x^8 + x^2 + x + 1$ (`0x07`) dengan nilai inisialisasi 0. Pemetaan kode perintah ditetapkan sebagai 0 (Tahan), 1 (Maju), 2 (Kiri), 3 (Mundur), dan 4 (Kanan). Sebuah paket dinyatakan valid apabila keempat syarat berikut terpenuhi secara serentak:
 
-$$P_{RX} \ge -20\ \mathrm{dBm} \ \land\ \text{CRC cocok} \ \land\ \text{kode dikenal} \ \land\ \text{nomor terima} = \text{nomor kirim}$$
+```math
+P_{RX} \ge -20\ \mathrm{dBm} \ \land\ \text{CRC cocok} \ \land\ \text{kode dikenal} \ \land\ \text{nomor terima} = \text{nomor kirim}
+```
 
 ### 6. Gerak drone di Webots (`drone_optik.py`)
 
-Setiap drone adalah benda tegar 1 kg dengan empat propeler, dan dunia Webots berjalan dengan langkah 8 ms. Controller membaca GPS, IMU, dan gyro, lalu menghitung percepatan yang diinginkan dari galat posisi:
+Masing-masing *drone* dimodelkan sebagai benda tegar bermassa 1 kg dengan empat propeler, dan simulasi fisika Webots dijalankan pada selang waktu 8 ms. *Controller* membaca data dari GPS, IMU, serta giroskop, lalu menghitung percepatan acuan berdasarkan galat posisi:
 
-$$a_{x,y} = 1{,}4\,(x_{\mathrm{target}} - x) - 2{,}2\,\dot{x}, \qquad a_z = 6{,}0\,(z_{\mathrm{target}} - z) - 4{,}0\,\dot{z}$$
+```math
+a_{x,y} = 1{,}4\,(x_{\mathrm{target}} - x) - 2{,}2\,\dot{x}, \qquad a_z = 6{,}0\,(z_{\mathrm{target}} - z) - 4{,}0\,\dot{z}
+```
 
-dengan $a_{x,y}$ dibatasi ±1,8 m/s² dan $a_z$ dibatasi −4 sampai 5 m/s². Percepatan horizontal diubah menjadi target roll dan pitch sebesar $a/g$ (dibatasi 0,22 rad), lalu torsi dihitung dari galat sikap dan laju gyro. Gaya angkat total
+dengan batas saturasi $a_{x,y}$ sebesar ±1,8 m/s² dan $a_z$ pada rentang −4 hingga 5 m/s². Percepatan horizontal selanjutnya dikonversi menjadi sudut target *roll* dan *pitch* sebesar $a/g$ (dibatasi maksimal 0,22 rad), lalu torsi kendali dihitung dari galat sikap serta laju sudut giroskop. Gaya angkat total:
 
-$$T = \frac{m\,(g + a_z)}{\cos\phi\,\cos\theta}$$
+```math
+T = \frac{m\,(g + a_z)}{\cos\phi\,\cos\theta}
+```
 
-dibagi ke empat motor bersama torsi roll, pitch, dan yaw, dengan penyebut $\cos\phi\cos\theta$ dibatasi minimal 0,7. Kecepatan sudut tiap motor kemudian diperoleh dari $\omega_i = \sqrt{F_i / k_T}$ dengan $k_T = 10^{-5}$.
+didistribusikan ke keempat motor bersama komponen torsi *roll*, *pitch*, dan *yaw*, dengan nilai penyebut $\cos\phi\cos\theta$ dibatasi minimal 0,7. Kecepatan sudut setiap motor kemudian ditentukan melalui hubungan $\omega_i = \sqrt{F_i / k_T}$ dengan konstanta gaya dorong $k_T = 10^{-5}$.
 
-Target ketinggian 1,5 m dicapai secara bertahap saat lepas landas. Paket ke-$k$ ($k = 0, \dots, 5$) diperiksa pada $t = 6 + 4k$ detik, dan jika lolos, target bergeser 1,2 m sesuai kodenya (Maju ke +x, Kiri ke +y, Mundur ke −x, Kanan ke −y, Tahan tidak bergeser). Jeda 4 detik ini hanya mengatur tempo demonstrasi dan terpisah dari waktu rambat optik yang besarnya sekitar 0,99 µs.
+Target ketinggian jelajah 1,5 m dicapai secara bertahap pada fase lepas landas. Paket urutan $k$ ($k = 0, \dots, 5$) diperiksa pada waktu $t = 6 + 4k$ detik; apabila lolos verifikasi, posisi target digeser sejauh 1,2 m sesuai kode perintahnya (Maju ke $+x$, Kiri ke $+y$, Mundur ke $-x$, Kanan ke $-y$, sedangkan Tahan mempertahankan koordinat). Interval jeda 4 detik ini semata-mata mengatur ritme visual demonstrasi dan berdiri terpisah dari waktu rambat optik yang berorde sekitar 0,99 µs.
 
 ### Pilihan metode numerik
 
 | Komponen | Pendekatan | Modul |
 | :--- | :--- | :--- |
 | Indeks grup | turunan analitik persamaan Sellmeier | `kanal_optik.py` |
-| Spektrum sumber | aturan titik tengah, 256 panjang gelombang | `kanal_optik.py` |
-| Persamaan sinar | Runge–Kutta orde 8 Dormand–Prince (`solve_ivp`, DOP853), rtol $10^{-11}$, atol $10^{-13}$, langkah maksimum 0,5 | `kanal_optik.py` |
-| Akhir setengah siklus | deteksi event saat $\rho$ melewati nol dari positif ke negatif | `kanal_optik.py` |
-| Waktu sepanjang serat | periodisitas setengah siklus dan dense output | `kanal_optik.py` |
-| Respons impuls | FIR dengan pembagian linear ke dua sampel, $\Delta t = T_b/128$ | `kanal_optik.py` |
-| Konvolusi | FFT (`scipy.signal.fftconvolve`) | `kanal_optik.py` |
-| Sampel bit | interpolasi linear (`numpy.interp`) di tengah slot | `kanal_optik.py` |
-| Deteksi galat | CRC-8 polinomial 0x07 | `protokol.py` |
-| Dinamika drone | mesin fisika Webots (ODE), langkah 8 ms | `drone_optik.py` |
+| Spektrum sumber | kuadratur aturan titik tengah, 256 panjang gelombang | `kanal_optik.py` |
+| Persamaan sinar | Runge–Kutta orde 8 Dormand–Prince (`solve_ivp`, DOP853), `rtol` $10^{-11}$, `atol` $10^{-13}$, langkah maksimum 0,5 | `kanal_optik.py` |
+| Akhir setengah siklus | deteksi *event* saat $\rho$ melintasi nol dari positif ke negatif | `kanal_optik.py` |
+| Waktu sepanjang serat | pemanfaatan periodisitas setengah siklus dan *dense output* | `kanal_optik.py` |
+| Respons impuls | filter FIR dengan interpolasi linear ke dua sampel berdekatan, $\Delta t = T_b/128$ | `kanal_optik.py` |
+| Konvolusi | transformasi Fourier cepat / FFT (`scipy.signal.fftconvolve`) | `kanal_optik.py` |
+| Sampel bit | interpolasi linear (`numpy.interp`) tepat di tengah slot bit | `kanal_optik.py` |
+| Deteksi galat | CRC-8 dengan polinomial `0x07` | `protokol.py` |
+| Dinamika drone | mesin fisika Webots (ODE), langkah waktu 8 ms | `drone_optik.py` |
 
 ## Pengujian dan validasi
 
-`tests/uji_proyek.py` menjalankan tiga kelompok uji:
+Skrip `tests/uji_proyek.py` mengeksekusi tiga kelompok pengujian terverifikasi:
 
-- **Protokol.** CRC-8 dari teks `123456789` harus bernilai 0xF4, dan setiap kesalahan satu bit pada keenam paket harus terdeteksi.
-- **Kanal optik.** Uji numerik pada tabel di bawah harus lulus dan kasus Webots harus menghasilkan 6, 0, dan 6 paket diterima. Kenaikan daya TX 3 dB juga harus menaikkan daya terima tepat 3 dB tanpa mengubah bit terima, sudut masuk 15° harus memutus link, dan daya TX −30 dBm tidak boleh meloloskan paket apa pun.
-- **Log Webots.** Setiap drone harus tercatat minimal 300 baris sampai detik ke-36, tetap di atas 1,3 m setelah detik ke-5, memiliki roll dan pitch di bawah 0,30 rad, dan berakhir kurang dari 2 cm dari targetnya. Drone cahaya putih 100 Mbit/s tidak boleh bergeser lebih dari 2 cm dari titik awal, sedangkan dua drone lainnya harus bergerak lebih dari 1,1 m pada sumbu x maupun y.
+- **Protokol.** Nilai CRC-8 untuk urutan uji standar `123456789` harus menghasilkan `0xF4`, dan setiap gangguan satu bit tunggal pada keenam paket perintah wajib terdeteksi.
+- **Kanal optik.** Seluruh uji numerik pada tabel di bawah wajib memenuhi batas toleransi, dan ketiga skenario Webots harus menghasilkan jumlah paket diterima sebesar 6, 0, dan 6 paket. Selain itu, kenaikan daya TX sebesar 3 dB harus menaikkan daya terima tepat sebesar 3 dB tanpa mengubah hasil pembacaan bit, sudut masuk 15° wajib memutus tautan, serta daya TX sebesar −30 dBm tidak boleh meloloskan satu paket pun.
+- **Log Webots.** Setiap *drone* harus merekam sedikitnya 300 baris data hingga detik ke-36, menjaga ketinggian di atas 1,3 m sesudah detik ke-5, mempertahankan sudut *roll* dan *pitch* di bawah 0,30 rad, serta berakhir pada jarak kurang dari 2 cm dari target akhirnya. *Drone* cahaya putih 100 Mbit/s tidak boleh bergeser melebihi 2 cm dari titik awal, sedangkan kedua *drone* lainnya harus menempuh perpindahan lebih dari 1,1 m pada sumbu $x$ maupun sumbu $y$.
 
-Uji numerik (`uji_numerik` di `kanal_optik.py`) membandingkan waktu sinar hasil integrasi dengan solusi eksak untuk profil parabola:
+Uji numerik (`uji_numerik` pada `kanal_optik.py`) membandingkan waktu rambat sinar hasil integrasi numerik terhadap solusi analitik eksak untuk profil indeks parabola:
 
-$$t = \frac{L\,n_g}{c\,q}\left[1 - \Delta u^2 + \Delta u^2\,\frac{\sin 2kL}{2kL}\right], \qquad q = \sqrt{1-2\Delta u^2}, \qquad k = \frac{\sqrt{2\Delta}}{a\,q}$$
+```math
+\begin{aligned}
+t &= \frac{L\,n_g}{c\,q}\left[1 - \Delta u^2 + \Delta u^2\,\frac{\sin 2kL}{2kL}\right], \\
+q &= \sqrt{1-2\Delta u^2}, \qquad k = \frac{\sqrt{2\Delta}}{a\,q}
+\end{aligned}
+```
 
 | Uji | Galat relatif | Batas |
 | :--- | :---: | :---: |
@@ -298,7 +347,7 @@ $$t = \frac{L\,n_g}{c\,q}\left[1 - \Delta u^2 + \Delta u^2\,\frac{\sin 2kL}{2kL}
 | Perubahan keputusan bit saat grid digandakan | 0 bit | 0 bit |
 | FFT terhadap konvolusi langsung | $5{,}6 \times 10^{-17}$ | $10^{-12}$ |
 
-Cuplikan keluaran ketiga perintah:
+Cuplikan keluaran eksekusi ketiga perintah utama:
 
 ```text
 > python main.py --hitung
@@ -318,11 +367,11 @@ Uji optik, protokol, dan log dinamika Webots lulus.
 
 ## Hasil utama
 
-Kasus demonstrasi pada serat graded-index 200 m:
+Ringkasan skenario demonstrasi pada serat optik *graded-index* sepanjang 200 m:
 
 | Besaran | Laser 100 Mbit/s | Cahaya putih 100 Mbit/s | Cahaya putih 10 Mbit/s |
 | :--- | :---: | :---: | :---: |
-| Spektrum | 550 nm ($\sigma$ = 1 nm) | 400–700 nm | 400–700 nm |
+| Spektrum | 550 nm ($\sigma = 1$ nm) | 400–700 nm | 400–700 nm |
 | Daya terima bit 1 (dBm) | −2,814 | −2,814 | −2,814 |
 | Waktu rambat rata-rata (µs) | 0,989 | 0,991 | 0,991 |
 | Pelebaran RMS $\sigma_t$ (ns) | 0,080 | 7,819 | 7,819 |
@@ -330,9 +379,9 @@ Kasus demonstrasi pada serat graded-index 200 m:
 | Paket diterima | 6 dari 6 | 0 dari 6 | 6 dari 6 |
 | Posisi akhir drone di Webots (m) | (−2,8; 0; 1,5) | (0; 0; 1,5) | (5,2; 0; 1,5) |
 
-Daya terima ketiga kasus hampir sama karena gain kanal hanya ditentukan oleh kopling dan redaman. Perbedaannya ada pada pelebaran pulsa, karena $\sigma_t$ cahaya putih sebesar 7,819 ns sudah hampir menyamai satu slot bit 10 ns pada 100 Mbit/s, sehingga 49 bit terbaca salah dan keenam paket gagal CRC. Drone cahaya putih 100 Mbit/s akhirnya hanya diam di titik awal. Ketika laju diturunkan ke 10 Mbit/s, satu slot bit menjadi 100 ns, sehingga pelebaran yang sama tidak lagi membuat bit salah dan drone kembali menjalankan keenam perintah.
+Daya optik terima pada ketiga skenario bernilai hampir identik karena penguatan kanal hanya dipengaruhi oleh efisiensi kopling dan redaman serat. Perbedaan kinerja muncul pada pelebaran pulsa, sebab nilai $\sigma_t$ cahaya putih sebesar 7,819 ns hampir menyamai durasi satu slot bit 10 ns pada laju 100 Mbit/s, sehingga 49 bit terbaca keliru dan seluruh enam paket gagal melewati verifikasi CRC. Akibatnya, *drone* cahaya putih 100 Mbit/s hanya bertahan diam pada koordinat awal. Ketika laju data diturunkan menjadi 10 Mbit/s, durasi satu slot bit meluas menjadi 100 ns, sehingga pelebaran pulsa yang sama tidak lagi memicu kesalahan bit dan *drone* kembali mampu mengeksekusi keenam perintah secara lengkap.
 
-Proses tersebut dapat dilihat pada panel kanal ketiga kasus di bawah. Setiap panel berisi lintasan beberapa sinar di dalam inti, distribusi waktu tiba beserta nilai RMS-nya, pulsa paket pertama setelah kompensasi delay terhadap ambang pembacaan, serta perbandingan bit kirim (TX) dan bit terima (RX) pada paket pertama.
+Mekanisme fisis tersebut diperlihatkan melalui panel kanal untuk ketiga skenario berikut. Setiap panel menampilkan lintasan sejumlah sinar di dalam inti serat, distribusi waktu tiba beserta nilai pelebaran RMS-nya, bentuk pulsa paket pertama setelah kompensasi tunda terhadap ambang pembacaan, serta perbandingan urutan bit kirim (TX) dan bit terima (RX) pada paket pertama.
 
 **Laser 100 Mbit/s**
 
@@ -346,11 +395,11 @@ Proses tersebut dapat dilihat pada panel kanal ketiga kasus di bawah. Setiap pan
 
 ![Panel kanal cahaya putih 10 Mbit/s](hasil/grafik/04_putih_lambat.png)
 
-Diagram mata merangkum hal yang sama dalam satu gambar. Pada laser, mata terbuka lebar di titik sampel 0,5 durasi bit. Pada cahaya putih 100 Mbit/s, sisa pulsa dari bit-bit sebelumnya masih ada ketika bit berikutnya dibaca, sehingga garis-garisnya menyebar di sekitar ambang dan mata tertutup. Ketika laju diturunkan ke 10 Mbit/s, pulsa sempat mencapai level penuh sebelum dibaca, sehingga mata kembali terbuka.
+Diagram mata merangkum fenomena yang sama ke dalam satu visualisasi terpadu. Pada skenario laser, bukaan mata terlihat lebar tepat di titik pencuplikan 0,5 durasi bit. Pada skenario cahaya putih 100 Mbit/s, ekor pulsa dari bit-bit sebelumnya masih tersisa ketika bit berikutnya dicuplik, sehingga jejak sinyal menyebar di sekitar ambang keputusan dan bukaan mata tertutup. Setelah laju transmisi diturunkan ke 10 Mbit/s, pulsa sempat mencapai level amplitudo penuh sebelum dicuplik, sehingga bukaan mata kembali terbuka jelas.
 
 ![Diagram mata ketiga kasus](hasil/grafik/05_Diagram_mata.png)
 
-Variasi panjang serat (matriks 10.2):
+Hasil variasi panjang serat (matriks 10.2):
 
 | Panjang serat | Daya terima (dBm) | $\sigma_t$ laser (ns) | $\sigma_t$ putih (ns) | Bit salah laser / putih | Paket diterima laser / putih |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -358,21 +407,21 @@ Variasi panjang serat (matriks 10.2):
 | 200 m | −2,814 | 0,080 | 7,819 | 0 / 49 | 6 / 0 |
 | 1 km | −5,214 | 0,399 | 39,094 | 0 / 86 | 6 / 1 |
 
-Pelebaran pulsa bertambah sebanding dengan panjang serat. Pada 1 km, satu paket cahaya putih lolos pemeriksaan CRC tetapi kode perintahnya keliru, sehingga CRC-8 tidak bisa menjamin semua kesalahan terdeteksi ketika banyak bit rusak sekaligus.
+Pelebaran pulsa meningkat secara proporsional terhadap panjang serat. Pada jarak 1 km, tercatat satu paket cahaya putih yang lolos pemeriksaan CRC meskipun kode perintah di dalamnya keliru, sehingga hal ini menunjukkan bahwa CRC-8 tidak dapat menjamin seluruh kesalahan terdeteksi apabila jumlah bit yang rusak berlangsung serentak dalam jumlah besar.
 
-Empat grafik pengujian di bawah dihitung dari sapuan panjang serat 0,05–1 km (20 titik) dan atenuasi 0–10 dB/km (21 titik). Daya terima turun lurus terhadap panjang serat sesuai atenuasi 3 dB/km, dan pada serat 200 m daya terima turun 0,2 dB setiap kenaikan atenuasi 1 dB/km, yaitu dari −2,21 dBm menjadi −4,21 dBm. Waktu rambat naik lurus sekitar 4,95 µs per km. Pada ketiga grafik tersebut, garis laser dan cahaya putih hampir berimpit, sehingga perbedaan kedua sumber hanya terlihat jelas pada grafik pelebaran pulsa. Pelebaran pulsa cahaya putih naik sampai 39 ns pada 1 km, sedangkan laser tetap di bawah 0,4 ns.
+Keempat grafik pengujian di bawah diperoleh dari sapuan panjang serat pada rentang 0,05–1 km (20 titik) dan variasi atenuasi pada rentang 0–10 dB/km (21 titik). Daya terima menurun secara linear terhadap panjang serat mengikuti koefisien atenuasi 3 dB/km, sedangkan pada serat sepanjang 200 m daya terima turun sebesar 0,2 dB untuk setiap kenaikan atenuasi 1 dB/km, yakni dari −2,21 dBm menjadi −4,21 dBm. Waktu rambat meningkat linear sekitar 4,95 µs per km. Pada ketiga grafik tersebut, kurva laser dan cahaya putih tampak hampir berimpit, sehingga perbedaan karakteristik kedua sumber cahaya baru terlihat mencolok pada grafik pelebaran pulsa. Pelebaran pulsa cahaya putih meningkat hingga 39 ns pada panjang serat 1 km, sementara pelebaran pulsa laser tetap berada di bawah 0,4 ns.
 
 ![Empat grafik pengujian](hasil/grafik/01_Pengujian.png)
 
-Pada pembanding monokromatik 550 nm sepanjang 200 m, pelebaran modal RMS step-index sebesar 2,898 ns (selisih tiba 9,731 ns), sedangkan graded-index hanya 0,015 ns (selisih tiba 0,049 ns). Profil parabola memperkecil pelebaran modal sekitar 190 kali, tetapi cahaya putih tetap mengalami dispersi kromatik karena indeks grupnya berbeda untuk setiap panjang gelombang.
+Pada pembanding sumber monokromatik 550 nm sepanjang 200 m, pelebaran modal RMS serat *step-index* mencapai 2,898 ns (selisih waktu tiba 9,731 ns), sedangkan serat *graded-index* hanya sebesar 0,015 ns (selisih waktu tiba 0,049 ns). Profil indeks parabola mampu menekan pelebaran modal hingga sekitar 190 kali lebih kecil, namun cahaya putih tetap mengalami dispersi kromatik karena indeks grupnya bergantung pada panjang gelombang.
 
 ![Pembanding profil step-index dan graded-index](hasil/grafik/06_Acuan_profil.png)
 
-Grafik gerak dari log Webots memperlihatkan akibat dari hasil pembacaan paket tersebut. Lintasan horizontal drone laser dan drone cahaya putih 10 Mbit/s berimpit membentuk persegi 1,2 m dan berakhir 1,2 m di depan titik awal, sedangkan drone cahaya putih 100 Mbit/s tetap di titik awal. Ketinggian ketiga drone naik ke 1,5 m dalam sekitar 5 detik pertama, lalu tetap stabil sampai simulasi selesai.
+Grafik gerak hasil pencatatan log Webots memperlihatkan konsekuensi langsung dari proses pembacaan paket tersebut. Lintasan horizontal *drone* laser dan *drone* cahaya putih 10 Mbit/s saling berimpit membentuk persegi 1,2 m dan berhenti 1,2 m di depan titik asal, sedangkan *drone* cahaya putih 100 Mbit/s tetap berada pada titik awalnya. Ketinggian ketiga *drone* naik menuju 1,5 m dalam kurun sekitar 5 detik pertama, lalu bertahan stabil hingga akhir simulasi.
 
 ![Lintasan dan ketinggian drone dari log Webots](hasil/grafik/07_Gerak_Webots.png)
 
-Model ini memakai serat lurus tanpa lekukan, spektrum cahaya putih yang rata, sinkronisasi clock ideal, dan detektor dengan respons datar tanpa derau. Panjang serat juga tetap dan tidak berubah mengikuti posisi drone, sehingga hasil paket hanya berlaku untuk frame 256 bit yang diuji.
+Sebagai batasan pemodelan, simulasi ini mengasumsikan serat optik lurus tanpa tekukan, spektrum cahaya putih seragam, sinkronisasi *clock* ideal, serta detektor dengan respons datar tanpa derau. Selain itu, panjang serat dipertahankan konstan dan tidak berubah mengikuti pergeseran posisi *drone*, sehingga hasil penerimaan paket hanya berlaku untuk *frame* 256 bit yang diuji.
 
 ## Referensi
 
@@ -391,4 +440,4 @@ Sandy Fauzi Amrulloh (sandy24001@mail.unpad.ac.id)
 
 ## Lisensi
 
-Kode pada `main.py`, `src/`, `tests/`, `webots/`, dan notebook menggunakan lisensi MIT (rincian ada di berkas `LICENSE`).
+Kode pada `main.py`, `src/`, `tests/`, `webots/`, dan *notebook* menggunakan lisensi MIT (rincian terdapat pada berkas `LICENSE`).
