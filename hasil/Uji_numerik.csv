@@ -1,0 +1,11 @@
+﻿Uji,Galat relatif,Batas,Lulus
+Waktu sinar terhadap solusi eksak,8.387207180972909e-16,1e-08,True
+Konservasi gain Laser,4.2444619315958555e-16,1e-10,True
+Momen pertama FIR Laser,2.220446049250313e-16,1e-10,True
+Konvergensi RMS Laser,1.671634415501e-05,0.001,True
+Konvergensi keputusan bit Laser,0.0,0.0,True
+Konservasi gain Putih,2.1220882383791662e-16,1e-10,True
+Momen pertama FIR Putih,2.220446049250313e-16,1e-10,True
+Konvergensi RMS Putih,1.0753851303335615e-05,0.001,True
+Konvergensi keputusan bit Putih,0.0,0.0,True
+FFT terhadap konvolusi langsung,5.551115123125783e-17,1e-12,True

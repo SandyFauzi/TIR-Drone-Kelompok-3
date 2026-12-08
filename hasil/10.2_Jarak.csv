@@ -1,0 +1,7 @@
+﻿Sumber,Jarak,Panjang (km),P TX (dBm),P RX bit 1 (dBm),Waktu rambat (us),Delta T RMS (ns),Salah bit,Paket diterima,Perintah benar,Status
+Laser,Dekat,0.05,0.0,-2.363824172931091,0.24735991271570146,0.01994413434042087,0,6,6,Semua paket diterima
+Laser,Menengah,0.2,0.0,-2.81382417293109,0.989439648834835,0.07977586335275283,0,6,6,Semua paket diterima
+Laser,Jauh,1.0,0.0,-5.213824172931091,4.947198247009648,0.3988798798094938,0,6,6,Semua paket diterima
+Putih,Dekat,0.05,0.0,-2.3635320849545463,0.2478506577941162,1.954707711274448,0,6,6,Semua paket diterima
+Putih,Menengah,0.2,0.0,-2.813532084954546,0.9914026291444704,7.818830822169154,49,0,0,Ada paket ditolak
+Putih,Jauh,1.0,0.0,-5.213532084954547,4.9570131485634485,39.094154139018094,86,1,0,Ada paket ditolak

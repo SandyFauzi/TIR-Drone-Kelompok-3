@@ -1,0 +1,291 @@
+{
+  "mulai_s": 6.0,
+  "interval_perintah_s": 4.0,
+  "durasi_s": 36.0,
+  "langkah_target_m": 1.2,
+  "tinggi_m": 1.5,
+  "kasus": {
+    "laser": {
+      "ringkasan": {
+        "Sumber": "Laser",
+        "Profil": "graded",
+        "Panjang (km)": 0.2,
+        "P TX (dBm)": 0.0,
+        "P RX bit 1 (dBm)": -2.81382417293109,
+        "Atenuasi (dB/km)": 3.0,
+        "Bitrate (Mbit/s)": 100.0,
+        "Waktu rambat (us)": 0.989439648834835,
+        "Delta T RMS (ns)": 0.07977586335275283,
+        "Salah bit": 0,
+        "Jumlah bit": 256,
+        "Paket diterima": 6,
+        "Perintah benar": 6,
+        "Jumlah paket": 6,
+        "Status": "Semua paket diterima"
+      },
+      "paket": [
+        {
+          "nomor_tx": 0,
+          "kode_tx": 1,
+          "nomor_rx": 0,
+          "kode_rx": 1,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 1.629439648834835e-06,
+          "bit_tx": "000000000000000100000111",
+          "bit_rx": "000000000000000100000111",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 1,
+          "kode_tx": 2,
+          "nomor_rx": 1,
+          "kode_rx": 2,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 1.8694396488348351e-06,
+          "bit_tx": "000000010000001000011011",
+          "bit_rx": "000000010000001000011011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 2,
+          "kode_tx": 3,
+          "nomor_rx": 2,
+          "kode_rx": 3,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 2.109439648834835e-06,
+          "bit_tx": "000000100000001100100011",
+          "bit_rx": "000000100000001100100011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 3,
+          "kode_tx": 4,
+          "nomor_rx": 3,
+          "kode_rx": 4,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 2.3494396488348354e-06,
+          "bit_tx": "000000110000010000100011",
+          "bit_rx": "000000110000010000100011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 4,
+          "kode_tx": 1,
+          "nomor_rx": 4,
+          "kode_rx": 1,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 2.589439648834835e-06,
+          "bit_tx": "000001000000000101010011",
+          "bit_rx": "000001000000000101010011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 5,
+          "kode_tx": 0,
+          "nomor_rx": 5,
+          "kode_rx": 0,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 2.829439648834835e-06,
+          "bit_tx": "000001010000000001000001",
+          "bit_rx": "000001010000000001000001",
+          "salah_bit": 0
+        }
+      ],
+      "link_ok": true
+    },
+    "putih": {
+      "ringkasan": {
+        "Sumber": "Putih",
+        "Profil": "graded",
+        "Panjang (km)": 0.2,
+        "P TX (dBm)": 0.0,
+        "P RX bit 1 (dBm)": -2.813532084954546,
+        "Atenuasi (dB/km)": 3.0,
+        "Bitrate (Mbit/s)": 100.0,
+        "Waktu rambat (us)": 0.9914026291444704,
+        "Delta T RMS (ns)": 7.818830822169154,
+        "Salah bit": 49,
+        "Jumlah bit": 256,
+        "Paket diterima": 0,
+        "Perintah benar": 0,
+        "Jumlah paket": 6,
+        "Status": "Ada paket ditolak"
+      },
+      "paket": [
+        {
+          "nomor_tx": 0,
+          "kode_tx": 1,
+          "nomor_rx": 0,
+          "kode_rx": 0,
+          "crc_ok": false,
+          "diterima": false,
+          "tiba_fisis_s": 1.6314026291444704e-06,
+          "bit_tx": "000000000000000100000111",
+          "bit_rx": "000000000000000000000111",
+          "salah_bit": 1
+        },
+        {
+          "nomor_tx": 1,
+          "kode_tx": 2,
+          "nomor_rx": 0,
+          "kode_rx": 0,
+          "crc_ok": false,
+          "diterima": false,
+          "tiba_fisis_s": 1.8714026291444705e-06,
+          "bit_tx": "000000010000001000011011",
+          "bit_rx": "000000000000000000011111",
+          "salah_bit": 3
+        },
+        {
+          "nomor_tx": 2,
+          "kode_tx": 3,
+          "nomor_rx": 0,
+          "kode_rx": 3,
+          "crc_ok": false,
+          "diterima": false,
+          "tiba_fisis_s": 2.1114026291444707e-06,
+          "bit_tx": "000000100000001100100011",
+          "bit_rx": "000000000000001100000011",
+          "salah_bit": 2
+        },
+        {
+          "nomor_tx": 3,
+          "kode_tx": 4,
+          "nomor_rx": 3,
+          "kode_rx": 0,
+          "crc_ok": false,
+          "diterima": false,
+          "tiba_fisis_s": 2.3514026291444705e-06,
+          "bit_tx": "000000110000010000100011",
+          "bit_rx": "000000110000000000000011",
+          "salah_bit": 2
+        },
+        {
+          "nomor_tx": 4,
+          "kode_tx": 1,
+          "nomor_rx": 0,
+          "kode_rx": 0,
+          "crc_ok": false,
+          "diterima": false,
+          "tiba_fisis_s": 2.5914026291444703e-06,
+          "bit_tx": "000001000000000101010011",
+          "bit_rx": "000000000000000010100011",
+          "salah_bit": 6
+        },
+        {
+          "nomor_tx": 5,
+          "kode_tx": 0,
+          "nomor_rx": 2,
+          "kode_rx": 0,
+          "crc_ok": false,
+          "diterima": false,
+          "tiba_fisis_s": 2.8314026291444706e-06,
+          "bit_tx": "000001010000000001000001",
+          "bit_rx": "000000100000000000000000",
+          "salah_bit": 5
+        }
+      ],
+      "link_ok": true
+    },
+    "putih_lambat": {
+      "ringkasan": {
+        "Sumber": "Putih",
+        "Profil": "graded",
+        "Panjang (km)": 0.2,
+        "P TX (dBm)": 0.0,
+        "P RX bit 1 (dBm)": -2.813532084954546,
+        "Atenuasi (dB/km)": 3.0,
+        "Bitrate (Mbit/s)": 10.0,
+        "Waktu rambat (us)": 0.9914026291444704,
+        "Delta T RMS (ns)": 7.818830822169154,
+        "Salah bit": 0,
+        "Jumlah bit": 256,
+        "Paket diterima": 6,
+        "Perintah benar": 6,
+        "Jumlah paket": 6,
+        "Status": "Semua paket diterima"
+      },
+      "paket": [
+        {
+          "nomor_tx": 0,
+          "kode_tx": 1,
+          "nomor_rx": 0,
+          "kode_rx": 1,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 7.39140262914447e-06,
+          "bit_tx": "000000000000000100000111",
+          "bit_rx": "000000000000000100000111",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 1,
+          "kode_tx": 2,
+          "nomor_rx": 1,
+          "kode_rx": 2,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 9.79140262914447e-06,
+          "bit_tx": "000000010000001000011011",
+          "bit_rx": "000000010000001000011011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 2,
+          "kode_tx": 3,
+          "nomor_rx": 2,
+          "kode_rx": 3,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 1.219140262914447e-05,
+          "bit_tx": "000000100000001100100011",
+          "bit_rx": "000000100000001100100011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 3,
+          "kode_tx": 4,
+          "nomor_rx": 3,
+          "kode_rx": 4,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 1.4591402629144468e-05,
+          "bit_tx": "000000110000010000100011",
+          "bit_rx": "000000110000010000100011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 4,
+          "kode_tx": 1,
+          "nomor_rx": 4,
+          "kode_rx": 1,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 1.699140262914447e-05,
+          "bit_tx": "000001000000000101010011",
+          "bit_rx": "000001000000000101010011",
+          "salah_bit": 0
+        },
+        {
+          "nomor_tx": 5,
+          "kode_tx": 0,
+          "nomor_rx": 5,
+          "kode_rx": 0,
+          "crc_ok": true,
+          "diterima": true,
+          "tiba_fisis_s": 1.939140262914447e-05,
+          "bit_tx": "000001010000000001000001",
+          "bit_rx": "000001010000000001000001",
+          "salah_bit": 0
+        }
+      ],
+      "link_ok": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+﻿Parameter,Keadaan,Nilai,Satuan,Sumber,Profil,Panjang (km),P TX (dBm),P RX bit 1 (dBm),Atenuasi (dB/km),Bitrate (Mbit/s),Waktu rambat (us),Delta T RMS (ns),Salah bit,Jumlah bit,Paket diterima,Perintah benar,Jumlah paket,Status
+Daya TX,Awal,0.0,dBm,Laser,graded,0.2,0.0,-2.81382417293109,3.0,100.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Daya TX,Variasi,3.0,dBm,Laser,graded,0.2,3.0,0.18617582706890978,3.0,100.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Daya TX,Awal,0.0,dBm,Putih,graded,0.2,0.0,-2.813532084954546,3.0,100.0,0.9914026291444704,7.818830822169154,49.0,256,0,0,6,Ada paket ditolak
+Daya TX,Variasi,3.0,dBm,Putih,graded,0.2,3.0,0.186467915045454,3.0,100.0,0.9914026291444704,7.818830822169154,49.0,256,0,0,6,Ada paket ditolak
+Atenuasi,Awal,3.0,dB/km,Laser,graded,0.2,0.0,-2.81382417293109,3.0,100.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Atenuasi,Variasi,6.0,dB/km,Laser,graded,0.2,0.0,-3.4138241729310916,6.0,100.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Atenuasi,Awal,3.0,dB/km,Putih,graded,0.2,0.0,-2.813532084954546,3.0,100.0,0.9914026291444704,7.818830822169154,49.0,256,0,0,6,Ada paket ditolak
+Atenuasi,Variasi,6.0,dB/km,Putih,graded,0.2,0.0,-3.4135320849545465,6.0,100.0,0.9914026291444704,7.818830822169154,49.0,256,0,0,6,Ada paket ditolak
+Bit rate,Awal,100.0,Mbit/s,Laser,graded,0.2,0.0,-2.81382417293109,3.0,100.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Bit rate,Variasi,10.0,Mbit/s,Laser,graded,0.2,0.0,-2.81382417293109,3.0,10.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Bit rate,Awal,100.0,Mbit/s,Putih,graded,0.2,0.0,-2.813532084954546,3.0,100.0,0.9914026291444704,7.818830822169154,49.0,256,0,0,6,Ada paket ditolak
+Bit rate,Variasi,10.0,Mbit/s,Putih,graded,0.2,0.0,-2.813532084954546,3.0,10.0,0.9914026291444704,7.818830822169154,0.0,256,6,6,6,Semua paket diterima
+Panjang gelombang,Awal,550.0,nm,Laser,graded,0.2,0.0,-2.81382417293109,3.0,100.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Panjang gelombang,Variasi,650.0,nm,Laser,graded,0.2,0.0,-2.814976594053748,3.0,100.0,0.9834889630273221,0.047056928216742906,0.0,256,6,6,6,Semua paket diterima
+Sudut masuk,Awal,2.0,derajat,Laser,graded,0.2,0.0,-2.81382417293109,3.0,100.0,0.989439648834835,0.07977586335275283,0.0,256,6,6,6,Semua paket diterima
+Sudut masuk,Variasi,15.0,derajat,Laser,graded,0.2,0.0,-inf,3.0,100.0,,,,256,0,0,6,Tidak terkopel
+Sudut masuk,Awal,2.0,derajat,Putih,graded,0.2,0.0,-2.813532084954546,3.0,100.0,0.9914026291444704,7.818830822169154,49.0,256,0,0,6,Ada paket ditolak
+Sudut masuk,Variasi,15.0,derajat,Putih,graded,0.2,0.0,-inf,3.0,100.0,,,,256,0,0,6,Tidak terkopel

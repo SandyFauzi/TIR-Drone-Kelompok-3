@@ -1,0 +1,347 @@
+#VRML_SIM R2025a utf8
+WorldInfo {
+  title "Komunikasi Optik Kelompok 3"
+  basicTimeStep 8
+  FPS 30
+  coordinateSystem "ENU"
+  randomSeed 3
+  defaultDamping Damping { linear 0.03 angular 0.03 }
+}
+Viewpoint {
+  orientation -0.30868723414413896 0.30868723414413896 0.8996801559181368 1.6763159251042326
+  position 0 -12 10
+  fieldOfView 0.75
+}
+Background { skyColor [0.94 0.95 0.97] }
+DirectionalLight { direction -0.3 0.3 -1 intensity 1.6 ambientIntensity 0.65 castShadows FALSE }
+Solid {
+  translation 0 0 -0.08
+  children [ Shape {
+    appearance PBRAppearance { baseColor 0.95 0.95 0.95 roughness 1 metalness 0 }
+    geometry Box { size 17 10 0.15 }
+  } ]
+  name "lantai"
+  boundingObject Box { size 17 10 0.15 }
+}
+Transform { translation -8 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation -7 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation -6 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation -5 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation -4 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation -3 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation -2 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation -1 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 0 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 1 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 2 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 3 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 4 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 5 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 6 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 7 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 8 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 0.008 10 0.002 } } ] }
+Transform { translation 0 -5 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 -4 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 -3 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 -2 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 -1 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 1 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 2 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 3 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 4 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+Transform { translation 0 5 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.72 0.72 0.72 roughness 1 metalness 0 } geometry Box { size 17 0.008 0.002 } } ] }
+
+DEF JEJAK_LASER Shape {
+  appearance Appearance { material Material { diffuseColor 0.09 0.31 0.65 emissiveColor 0.09 0.31 0.65 } }
+  geometry IndexedLineSet { coord Coordinate { point [ -4 0 0.025, -4 0.0001 0.025 ] } coordIndex [0 1 -1] }
+}
+Transform { translation -4 -1.4 0.13 children [
+  Shape { appearance PBRAppearance { baseColor 0.15 0.15 0.15 roughness 0.7 metalness 0 } geometry Box { size 0.5 0.3 0.26 } }
+  Transform { translation 0 0 0.18 children [ Shape { appearance PBRAppearance { baseColor 0.09 0.31 0.65 roughness 1 metalness 0 } geometry Box { size 0.4 0.2 0.05 } } ] }
+] }
+DEF DRONE_LASER Robot {
+  translation -4 0 0.16
+  name "laser"
+  controller "drone_optik"
+  customData "laser"
+  supervisor TRUE
+  window "<none>"
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.09 0.31 0.65 roughness 0.6 metalness 0 } geometry Box { size 0.28 0.20 0.10 } }
+    Transform { translation 0 0 0.063 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.1 0.1 roughness 1 metalness 0 } geometry Box { size 0.12 0.09 0.025 } } ] }
+    Transform { rotation 0 0 1 0.785398 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.62 0.035 0.035 } } ] }
+    Transform { rotation 0 0 1 -0.785398 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.62 0.035 0.035 } } ] }
+    GPS { name "gps" }
+    InertialUnit { name "imu" }
+    Gyro { name "gyro" }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust 0.2 0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants -2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "fl" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation 0.2 0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust 0.2 -0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants 2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "fr" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation 0.2 -0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust -0.2 0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants 2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "rl" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation -0.2 0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust -0.2 -0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants -2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "rr" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation -0.2 -0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+  ]
+  boundingObject Box { size 0.50 0.42 0.16 }
+  physics Physics {
+    density -1
+    mass 1
+    centerOfMass [0 0 0]
+    inertiaMatrix [0.02 0.02 0.04 0 0 0]
+  }
+}
+
+DEF JEJAK_PUTIH Shape {
+  appearance Appearance { material Material { diffuseColor 0.64 0.17 0.15 emissiveColor 0.64 0.17 0.15 } }
+  geometry IndexedLineSet { coord Coordinate { point [ 0 0 0.025, 0 0.0001 0.025 ] } coordIndex [0 1 -1] }
+}
+Transform { translation 0 -1.4 0.13 children [
+  Shape { appearance PBRAppearance { baseColor 0.15 0.15 0.15 roughness 0.7 metalness 0 } geometry Box { size 0.5 0.3 0.26 } }
+  Transform { translation 0 0 0.18 children [ Shape { appearance PBRAppearance { baseColor 0.64 0.17 0.15 roughness 1 metalness 0 } geometry Box { size 0.4 0.2 0.05 } } ] }
+] }
+DEF DRONE_PUTIH Robot {
+  translation 0 0 0.16
+  name "putih"
+  controller "drone_optik"
+  customData "putih"
+  supervisor TRUE
+  window "<none>"
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.64 0.17 0.15 roughness 0.6 metalness 0 } geometry Box { size 0.28 0.20 0.10 } }
+    Transform { translation 0 0 0.063 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.1 0.1 roughness 1 metalness 0 } geometry Box { size 0.12 0.09 0.025 } } ] }
+    Transform { rotation 0 0 1 0.785398 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.62 0.035 0.035 } } ] }
+    Transform { rotation 0 0 1 -0.785398 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.62 0.035 0.035 } } ] }
+    GPS { name "gps" }
+    InertialUnit { name "imu" }
+    Gyro { name "gyro" }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust 0.2 0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants -2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "fl" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation 0.2 0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust 0.2 -0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants 2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "fr" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation 0.2 -0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust -0.2 0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants 2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "rl" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation -0.2 0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust -0.2 -0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants -2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "rr" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation -0.2 -0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+  ]
+  boundingObject Box { size 0.50 0.42 0.16 }
+  physics Physics {
+    density -1
+    mass 1
+    centerOfMass [0 0 0]
+    inertiaMatrix [0.02 0.02 0.04 0 0 0]
+  }
+}
+
+DEF JEJAK_PUTIH_LAMBAT Shape {
+  appearance Appearance { material Material { diffuseColor 0.53 0.32 0 emissiveColor 0.53 0.32 0 } }
+  geometry IndexedLineSet { coord Coordinate { point [ 4 0 0.025, 4 0.0001 0.025 ] } coordIndex [0 1 -1] }
+}
+Transform { translation 4 -1.4 0.13 children [
+  Shape { appearance PBRAppearance { baseColor 0.15 0.15 0.15 roughness 0.7 metalness 0 } geometry Box { size 0.5 0.3 0.26 } }
+  Transform { translation 0 0 0.18 children [ Shape { appearance PBRAppearance { baseColor 0.53 0.32 0 roughness 1 metalness 0 } geometry Box { size 0.4 0.2 0.05 } } ] }
+] }
+DEF DRONE_PUTIH_LAMBAT Robot {
+  translation 4 0 0.16
+  name "putih_lambat"
+  controller "drone_optik"
+  customData "putih_lambat"
+  supervisor TRUE
+  window "<none>"
+  children [
+    Shape { appearance PBRAppearance { baseColor 0.53 0.32 0 roughness 0.6 metalness 0 } geometry Box { size 0.28 0.20 0.10 } }
+    Transform { translation 0 0 0.063 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.1 0.1 roughness 1 metalness 0 } geometry Box { size 0.12 0.09 0.025 } } ] }
+    Transform { rotation 0 0 1 0.785398 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.62 0.035 0.035 } } ] }
+    Transform { rotation 0 0 1 -0.785398 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.62 0.035 0.035 } } ] }
+    GPS { name "gps" }
+    InertialUnit { name "imu" }
+    Gyro { name "gyro" }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust 0.2 0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants -2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "fl" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation 0.2 0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust 0.2 -0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants 2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "fr" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation 0.2 -0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust -0.2 0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants 2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "rl" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation -0.2 0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+    Propeller {
+      shaftAxis 0 0 1
+      centerOfThrust -0.2 -0.2 0.04
+      thrustConstants 0.00001 0
+      torqueConstants -2e-07 0
+      fastHelixThreshold 1000
+      device RotationalMotor { name "rr" maxVelocity 900 acceleration 10000 maxTorque 10000 sound "" }
+      slowHelix Solid {
+        translation -0.2 -0.2 0.04
+        children [
+          Shape { appearance PBRAppearance { baseColor 0.12 0.12 0.12 roughness 1 metalness 0 } geometry Box { size 0.23 0.018 0.005 } }
+          Shape { appearance PBRAppearance { baseColor 0.25 0.25 0.25 roughness 1 metalness 0 } geometry Box { size 0.018 0.23 0.005 } }
+        ]
+      }
+    }
+
+  ]
+  boundingObject Box { size 0.50 0.42 0.16 }
+  physics Physics {
+    density -1
+    mass 1
+    centerOfMass [0 0 0]
+    inertiaMatrix [0.02 0.02 0.04 0 0 0]
+  }
+}

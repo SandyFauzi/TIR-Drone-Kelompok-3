@@ -1,0 +1,3 @@
+﻿Sumber,Spektrum (nm),P TX (dBm),P RX bit 1 (dBm),Delta T RMS (ns),Waktu rambat (us),Salah bit,Paket diterima,Perintah benar,Status
+Laser,550 (sigma 1),0.0,-2.81382417293109,0.07977586335275283,0.989439648834835,0,6,6,Semua paket diterima
+Putih,400-700,0.0,-2.813532084954546,7.818830822169154,0.9914026291444704,49,0,0,Ada paket ditolak

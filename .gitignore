@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Salinan PDF grafik, Excel, dan tangkapan layar mentah Webots (sekitar 5 MB)
+# dibuat ulang oleh main.py dan Webots. Data CSV/JSON dan grafik PNG tetap diunggah;
+# tangkapan layar yang dipakai README disimpan di docs/.
+hasil/grafik/*.pdf
+hasil/*.xlsx
+hasil/webots/*.png
+
+# Berkas tata letak dan pratinjau yang dibuat otomatis oleh Webots
+webots/worlds/.*.wbproj
+webots/worlds/.*.jpg
+
+# Sistem operasi
+Thumbs.db
+desktop.ini
+.DS_Store
